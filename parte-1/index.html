@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Positivus — Digital Marketing Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #B9FF66;
+      --dark: #191A23;
+      --gray-bg: #F3F3F3;
+      --white: #FFFFFF;
+      --radius-card: 28px;
+      --radius-pill: 7px;
+      --font: 'Space Grotesk', sans-serif;
+      --max-w: 1240px;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--white);
+      color: var(--dark);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      margin: 24px 40px 0;
+      max-width: var(--max-w);
+      margin-left: auto;
+      margin-right: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 40px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.6px;
+    }
+
+    .nav-logo svg { width: 24px; height: 24px; flex-shrink: 0; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 400;
+    }
+
+    .nav-links a:hover { text-decoration: underline; }
+
+    .btn-outline {
+      border: 1px solid var(--dark);
+      background: transparent;
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-family: var(--font);
+      font-size: 16px;
+      font-weight: 400;
+      cursor: pointer;
+      color: var(--dark);
+      transition: background .2s, color .2s;
+    }
+
+    .btn-outline:hover { background: var(--dark); color: var(--white); }
+
+    .btn-dark {
+      background: var(--dark);
+      color: var(--white);
+      border: 1px solid var(--dark);
+      padding: 18px 34px;
+      border-radius: 14px;
+      font-family: var(--font);
+      font-size: 18px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: opacity .2s;
+    }
+
+    .btn-dark:hover { opacity: .85; }
+
+    /* ── HERO ── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 34px;
+      padding: 40px 0 54px;
+    }
+
+    .hero-left h1 {
+      font-size: clamp(46px, 5.8vw, 68px);
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -1.8px;
+      margin-bottom: 24px;
+      max-width: 410px;
+    }
+
+    .hero-left p {
+      font-size: 16px;
+      line-height: 1.55;
+      color: #555;
+      max-width: 420px;
+      margin-bottom: 34px;
+    }
+
+    /* Megaphone illustration */
+    .hero-illustration {
+      width: 330px;
+      display: flex;
+      transform: translateX(0);
+      justify-content: center;
+    }
+
+    .hero-illustration img {
+      width: 100%;
+      height: auto;
+      object-position: center 52%;
+      transform: translateX(8px);
+    }
+
+    /* ── CLIENTS STRIP ── */
+    .clients {
+      border-top: 1px solid rgba(0,0,0,.15);
+      border-bottom: 1px solid rgba(0,0,0,.15);
+      padding: 14px 0;
+      margin-bottom: 78px;
+    }
+
+    .clients-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .clients-strip {
+      display: block;
+      width: 100%;
+      max-width: 880px;
+      height: 58px;
+      object-fit: cover;
+      object-position: center center;
+      margin: 0 auto;
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 22px;
+      margin-bottom: 48px;
+    }
+
+    .section-tag {
+      background: var(--green);
+      color: var(--dark);
+      font-size: 32px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 8px;
+      line-height: 1;
+    }
+
+    .section-desc {
+      font-size: 16px;
+      line-height: 1.35;
+      max-width: 410px;
+      padding-top: 6px;
+    }
+
+    /* ── SERVICES GRID ── */
+    .services { margin-bottom: 88px; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .service-card {
+      border: 1px solid var(--dark);
+      border-radius: 30px;
+      padding: 30px 30px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 212px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card.light { background: var(--gray-bg); }
+    .service-card.green { background: var(--green); }
+    .service-card.dark  { background: var(--dark); color: var(--white); }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card-title {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.05;
+      max-width: 170px;
+    }
+
+    .service-card.dark .card-title { color: var(--white); }
+
+    .card-title-highlight {
+      display: inline;
+      background: var(--green);
+      color: var(--dark);
+      padding: 2px 6px;
+      border-radius: 4px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .service-card.dark .card-title-highlight {
+      background: var(--green);
+      color: var(--dark);
+    }
+
+    .card-icon {
+      width: 136px;
+      height: 104px;
+      flex-shrink: 0;
+    }
+
+    .card-icon-image {
+      width: 156px;
+      height: 120px;
+      flex-shrink: 0;
+      display: block;
+      object-fit: contain;
+    }
+
+    .card-icon-image.large {
+      width: 164px;
+      height: 120px;
+    }
+
+    .card-icon-image.cards {
+      width: 182px;
+      height: 132px;
+    }
+
+    .card-icon-image.charts {
+      width: 186px;
+      height: 136px;
+    }
+
+    .card-learn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 400;
+      text-decoration: none;
+      color: inherit;
+      margin-top: 20px;
+    }
+
+    .service-card.dark .card-learn { color: var(--white); }
+
+    .arrow-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .arrow-circle svg path {
+      stroke: var(--green);
+    }
+
+    .service-card.dark .arrow-circle {
+      background: var(--white);
+    }
+
+    .service-card.dark .arrow-circle svg path {
+      stroke: var(--dark);
+    }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: var(--gray-bg);
+      border-radius: 28px;
+      padding: 42px 48px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 28px;
+      margin-bottom: 102px;
+      position: relative;
+      overflow: visible;
+    }
+
+    .cta-banner h2 { font-size: 28px; font-weight: 700; margin-bottom: 14px; letter-spacing: -0.8px; }
+    .cta-banner p  { font-size: 15px; line-height: 1.45; max-width: 360px; color: #555; margin-bottom: 28px; }
+
+    .cta-illustration {
+      width: 395px;
+      flex-shrink: 0;
+      transform: translateX(10px);
+    }
+
+    .cta-illustration img {
+      display: block;
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      object-position: center 50%;
+    }
+
+    /* ── CASE STUDIES ── */
+    .case-studies { margin-bottom: 100px; }
+
+    .case-card {
+      background: var(--dark);
+      border-radius: 30px;
+      padding: 48px 44px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0;
+    }
+
+    .case-item {
+      padding: 0 36px;
+      color: var(--white);
+    }
+
+    .case-item:not(:last-child) {
+      border-right: 1px solid rgba(255,255,255,.25);
+    }
+
+    .case-item:first-child { padding-left: 0; }
+    .case-item:last-child  { padding-right: 0; }
+
+    .case-item p {
+      font-size: 16px;
+      line-height: 1.5;
+      color: rgba(255,255,255,.9);
+      margin-bottom: 28px;
+    }
+
+    .case-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--green);
+      font-size: 16px;
+      font-weight: 400;
+      text-decoration: none;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { margin: 16px 20px 0; padding: 14px 20px; }
+      .container { padding: 0 20px; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-illustration { order: -1; justify-content: center; }
+      .hero-illustration img { max-width: 520px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .case-card { grid-template-columns: 1fr; }
+      .case-item { padding: 28px 0; border-right: none !important; border-bottom: 1px solid rgba(255,255,255,.2); }
+      .case-item:last-child { border-bottom: none; }
+      .cta-banner { grid-template-columns: 1fr; }
+      .cta-illustration { width: 260px; margin: 0 auto; }
+      .cta-illustration img { height: 180px; }
+      .clients-inner { flex-wrap: wrap; gap: 24px; justify-content: center; }
+      .clients-strip { height: 52px; max-width: 100%; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 36px 0 52px; gap: 20px; }
+      .hero-left h1 { font-size: clamp(38px, 12vw, 50px); max-width: 100%; }
+      .hero-left p { font-size: 16px; max-width: 100%; }
+      .section-header { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 34px; }
+      .section-tag { font-size: 30px; }
+      .service-card { padding: 28px 24px 24px; min-height: 220px; }
+      .card-top { align-items: flex-start; }
+      .card-icon { width: 122px; height: 96px; }
+      .cta-banner, .case-card { padding: 28px 24px; }
+      .cta-illustration { width: 200px; }
+      .cta-illustration img { height: 150px; }
+      .card-icon-image { width: 136px; height: 104px; }
+      .card-icon-image.large { width: 144px; height: 104px; }
+      .clients-strip { height: 46px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAV
+════════════════════════════════════════════ -->
+<div class="container">
+  <nav>
+    <div class="nav-logo">
+      <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M14 0L17.2 10.8L28 14L17.2 17.2L14 28L10.8 17.2L0 14L10.8 10.8L14 0Z" fill="#191A23"/>
+      </svg>
+      Positivus
+    </div>
+    <ul class="nav-links">
+      <li><a href="#">About us</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Use Cases</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">Blog</a></li>
+    </ul>
+    <button class="btn-outline">Request a quote</button>
+  </nav>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     HERO
+════════════════════════════════════════════ -->
+<div class="container">
+  <section class="hero">
+    <div class="hero-left">
+      <h1>Navigating the digital landscape for success</h1>
+      <p>Our digital marketing agency helps businesses grow and succeed online through a range of services including SEO, PPC, social media marketing, and content creation.</p>
+      <button class="btn-dark">Book a consultation</button>
+    </div>
+
+    <div class="hero-illustration">
+      <img src="img/megafone.png" alt="Ilustração de megafone da seção hero" />
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     CLIENTS LOGOS
+════════════════════════════════════════════ -->
+<div class="container">
+  <div class="clients">
+    <div class="clients-inner">
+        <img class="clients-strip" src="img/logos.png" alt="Amazon, Dribbble, HubSpot, Notion, Netflix e Zoom" />
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SERVICES
+════════════════════════════════════════════ -->
+<div class="container">
+  <section class="services">
+    <div class="section-header">
+      <div class="section-tag">Services</div>
+      <p class="section-desc">At our digital marketing agency, we offer a range of services to help businesses grow and succeed online. These services include:</p>
+    </div>
+
+    <div class="services-grid">
+
+      <!-- SEO -->
+      <div class="service-card light">
+        <div class="card-top">
+          <div class="card-title"><span class="card-title-highlight">Search engine<br>optimization</span></div>
+            <img class="card-icon-image" src="img/Lupa.png" alt="Ícone de lupa da seção Search engine optimization" />
+        </div>
+        <a href="#" class="card-learn">
+          <div class="arrow-circle">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H5M12 2V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          Learn more
+        </a>
+      </div>
+
+      <!-- PPC -->
+      <div class="service-card green">
+        <div class="card-top">
+          <div class="card-title"><span class="card-title-highlight" style="background:#FFFFFF;color:#191A23">Pay-per-click<br>advertising</span></div>
+            <img class="card-icon-image large" src="img/web.png" alt="Ícone do card Pay-per-click advertising" />
+        </div>
+        <a href="#" class="card-learn">
+          <div class="arrow-circle">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H5M12 2V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          Learn more
+        </a>
+      </div>
+
+      <!-- Social Media -->
+      <div class="service-card dark">
+        <div class="card-top">
+          <div class="card-title" style="color:white"><span class="card-title-highlight" style="background:#FFFFFF;color:#191A23">Social Media<br>Marketing</span></div>
+          <img class="card-icon-image" src="img/rate.png" alt="Ilustração do card Social Media Marketing" />
+        </div>
+        <a href="#" class="card-learn" style="color:white">
+          <div class="arrow-circle">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H5M12 2V9" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          Learn more
+        </a>
+      </div>
+
+      <!-- Email Marketing -->
+      <div class="service-card light">
+        <div class="card-top">
+          <div class="card-title"><span class="card-title-highlight">Email<br>Marketing</span></div>
+          <img class="card-icon-image" src="img/gmail.png" alt="Ícone do card Email Marketing" />
+        </div>
+        <a href="#" class="card-learn">
+          <div class="arrow-circle">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H5M12 2V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          Learn more
+        </a>
+      </div>
+
+      <!-- Content Creation -->
+      <div class="service-card green">
+        <div class="card-top">
+          <div class="card-title"><span class="card-title-highlight" style="background:#FFFFFF;color:#191A23">Content<br>Creation</span></div>
+          <img class="card-icon-image cards" src="img/cards.png" alt="Ícone do card Content Creation" />
+        </div>
+        <a href="#" class="card-learn">
+          <div class="arrow-circle">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H5M12 2V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          Learn more
+        </a>
+      </div>
+
+      <!-- Analytics -->
+      <div class="service-card dark">
+        <div class="card-top">
+          <div class="card-title" style="color:white"><span class="card-title-highlight" style="background:#FFFFFF;color:#191A23">Analytics and<br>Tracking</span></div>
+          <img class="card-icon-image charts" src="img/charts.png" alt="Ícone do card Analytics and Tracking" />
+        </div>
+        <a href="#" class="card-learn" style="color:white">
+          <div class="arrow-circle">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H5M12 2V9" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          Learn more
+        </a>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     LET'S MAKE THINGS HAPPEN
+════════════════════════════════════════════ -->
+<div class="container">
+  <div class="cta-banner">
+    <div>
+      <h2>Let's make things happen</h2>
+      <p>Contact us today to learn more about how our digital marketing services can help your business grow and succeed online.</p>
+      <button class="btn-dark">Get your free proposal</button>
+    </div>
+    <div class="cta-illustration">
+      <img src="img/planeta.png" alt="Ilustração do planeta da seção CTA" />
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     CASE STUDIES
+════════════════════════════════════════════ -->
+<div class="container">
+  <section class="case-studies">
+    <div class="section-header">
+      <div class="section-tag">Case Studies</div>
+      <p class="section-desc">Explore Real-Life Examples of Our Proven Digital Marketing Success through Our Case Studies</p>
+    </div>
+
+    <div class="case-card">
+      <div class="case-item">
+        <p>For a local restaurant, we implemented a targeted PPC campaign that resulted in a 50% increase in website traffic and a 25% increase in sales.</p>
+        <a href="#" class="case-link">
+          Learn more
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 14L14 2M14 2H6M14 2V10" stroke="#B9FF66" stroke-width="2" stroke-linecap="round"/></svg>
+        </a>
+      </div>
+      <div class="case-item">
+        <p>For a B2B software company, we developed an SEO strategy that resulted in a first page ranking for key keywords and a 200% increase in organic traffic.</p>
+        <a href="#" class="case-link">
+          Learn more
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 14L14 2M14 2H6M14 2V10" stroke="#B9FF66" stroke-width="2" stroke-linecap="round"/></svg>
+        </a>
+      </div>
+      <div class="case-item">
+        <p>For a national retail chain, we created a social media marketing campaign that increased followers by 25% and generated a 20% increase in online sales.</p>
+        <a href="#" class="case-link">
+          Learn more
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 14L14 2M14 2H6M14 2V10" stroke="#B9FF66" stroke-width="2" stroke-linecap="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+
+</body>
+</html>
